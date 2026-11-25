@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" role="img" aria-label="Importadora Al Costo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE46B"/><stop offset=".5" stop-color="#FFC800"/><stop offset="1" stop-color="#D99A00"/></linearGradient></defs>
+  <text x="180" y="54" text-anchor="middle" font-family="Manrope,Arial Black,Arial,sans-serif" font-weight="900" font-size="44" textLength="336" lengthAdjust="spacingAndGlyphs" fill="#ffffff" stroke="#051C43" stroke-width="2" paint-order="stroke">IMPORTADORA</text>
+  <rect x="62" y="64" width="236" height="48" rx="24" fill="url(#g)" stroke="#051C43" stroke-width="3"/>
+  <text x="180" y="102" text-anchor="middle" font-family="Manrope,Arial Black,Arial,sans-serif" font-weight="900" font-size="36" textLength="200" lengthAdjust="spacingAndGlyphs" fill="#051C43">AL COSTO</text>
+</svg>
