@@ -216,7 +216,7 @@
     "shipping": "Envío",
     "taxes": "Impuestos",
     "total": "Total",
-    "calcAtCheckout": "Se calcula en el checkout",
+    "calcAtCheckout": "Se calcula al momento del pago",
     "coupon": "Código de descuento",
     "apply": "Aplicar",
     "checkout": "Finalizar compra",

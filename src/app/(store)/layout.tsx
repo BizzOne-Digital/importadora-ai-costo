@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { WelcomePopup } from "@/components/home/WelcomePopup";
 import { Reveal } from "@/components/shared/Reveal";
+import { SplashScreen } from "@/components/layout/SplashScreen";
 import { StoreProvider } from "@/components/providers/StoreProvider";
 import { getSessionUser } from "@/lib/auth";
 import { getSettings } from "@/services/site";
@@ -13,6 +14,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   const [user, s, locale] = await Promise.all([getSessionUser(), getSettings(), getLocale()]);
   return (
     <StoreProvider signedIn={!!user}>
+      <SplashScreen />
       <a href="#main" className="sr-only z-[100] rounded bg-gold px-4 py-2 font-bold text-navy focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
         {locale === "es" ? "Saltar al contenido" : "Skip to content"}
       </a>

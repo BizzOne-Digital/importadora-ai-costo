@@ -30,7 +30,7 @@ export const viewport: Viewport = { themeColor: "#051C43", width: "device-width"
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${inter.variable} ${manrope.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh">
         <I18nProvider locale={locale} messages={getMessages(locale)}>
           {children}

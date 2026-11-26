@@ -76,7 +76,7 @@ export const getBanners = unstable_cache(
 
 export const getPage = unstable_cache(
   (slug: string) => safe(() => PageContent.findOne({ slug }).lean(), null),
-  ["page-v1"],
+  ["page-v2"],
   { tags: [TAGS.content], revalidate: DAY },
 );
 
@@ -98,7 +98,7 @@ export const getBlogPost = unstable_cache(
 
 export const getFaqs = unstable_cache(
   (group?: string) => safe(() => FAQ.find({ active: true, ...(group ? { group } : {}) }).sort({ order: 1 }).lean(), []),
-  ["faq-v1"],
+  ["faq-v2"],
   { tags: [TAGS.content], revalidate: DAY },
 );
 
