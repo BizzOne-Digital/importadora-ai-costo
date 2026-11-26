@@ -28,7 +28,7 @@ export async function Footer() {
     <footer className="navy-gradient mt-16 text-white/85">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
-          <Logo src={s.logo} className="h-20 w-[220px]" sizes="220px" />
+          <Logo src={s.logo} className="aspect-[3/2] w-[210px] overflow-hidden rounded-xl" sizes="210px" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">{tr(SITE_DEFAULTS.about, locale).split(".")[0]}.</p>
           {social.length > 0 && (
             <div className="mt-5">

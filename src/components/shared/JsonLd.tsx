@@ -15,7 +15,7 @@ export function OrganizationJsonLd({ settings }: { settings: Settings }) {
         "@type": "Store",
         name: "Importadora Al Costo",
         url,
-        logo: `${url}${settings.logo || "/images/brand/logo-temp.svg"}`,
+        logo: `${url}${settings.logo || "/images/brand/logo.jpg"}`,
         email: settings.contact.email,
         telephone: settings.contact.phone,
         slogan: "Calidad, Variedad y los Mejores Precios",
