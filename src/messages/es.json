@@ -61,9 +61,9 @@
     "vipPrice": "¡Suscríbete por solo",
     "vipPer": "/mes!",
     "vipBenefits": [
-      "Envíos gratis en pedidos elegibles",
-      "Acceso prioritario a ofertas",
-      "Promociones exclusivas"
+      "Envíos gratis ilimitados a todo el Ecuador",
+      "En compras mayores a $200 (hasta 10 lb)",
+      "Acceso prioritario y promociones exclusivas"
     ],
     "vipCta": "¡Únete ahora!",
     "vipSoon": "Próximamente",
@@ -323,7 +323,25 @@
     "cancel": "Cancelar membresía",
     "manualNote": "Renovación manual mensual: te avisaremos antes del vencimiento.",
     "notify": "Avísame cuando esté disponible",
-    "faq": "Preguntas sobre la membresía"
+    "faq": "Preguntas sobre la membresía",
+    "subscribe": "Suscribirse",
+    "termsTitle": "Términos de la Membresía VIP",
+    "termsIntro": "Antes de suscribirte, revisa las condiciones:",
+    "accept": "He leído y acepto los términos de la membresía",
+    "continue": "Continuar con la suscripción",
+    "loginToJoin": "Inicia sesión para suscribirte",
+    "notAvailable": "La suscripción se habilitará muy pronto.",
+    "joined": "Solicitud enviada. Te contactaremos para activar tu membresía.",
+    "terms": [
+      "Membresía mensual de $25 USD.",
+      "Envíos gratis ilimitados a todo el Ecuador: aplica en cada compra mayor a $200.",
+      "Cada pedido no debe exceder 10 libras (4,5 kg) para aplicar el envío gratis.",
+      "Los pedidos de $200 o menos, o que superen las 10 libras, pagan el envío normal.",
+      "Renovación mensual. Puedes cancelar cuando quieras; los beneficios se mantienen hasta el fin del periodo pagado."
+    ],
+    "shipNoteMin": "Envío gratis VIP en compras mayores a {x}.",
+    "shipNoteWeight": "Envío gratis VIP solo para pedidos de hasta {w} lb.",
+    "shipNoteUnknown": "Algunos productos no tienen peso registrado; el envío gratis VIP no aplica a este pedido."
   },
   "booking": {
     "title": "Reserva una asesoría",

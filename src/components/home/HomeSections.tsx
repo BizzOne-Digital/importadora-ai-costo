@@ -5,6 +5,7 @@ import type { Messages } from "@/lib/i18n";
 import { formatMoney, tr, type Locale } from "@/lib/format";
 import { IMG } from "@/config/images";
 import { Countdown } from "./Countdown";
+import { VipSubscribe } from "@/components/forms/VipSubscribe";
 import { Stars } from "@/components/shared/Stars";
 
 type L = { m: Messages; locale: Locale };
@@ -37,9 +38,9 @@ export function BenefitsStrip({ m, card, qr }: L & { card: boolean; qr: boolean 
 }
 
 /* ---------- VIP banner (inactive until owner approves) ---------- */
-export function VipBanner({ m, locale, priceCents, active }: L & { priceCents: number | null; active: boolean }) {
+export function VipBanner({ m, locale, priceCents, active, signedIn, terms }: L & { priceCents: number | null; active: boolean; signedIn: boolean; terms?: string[] }) {
   return (
-    <Link href="/membership" className="navy-gradient group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-gold/40 p-5 text-white shadow-card transition hover:shadow-lift sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+    <div className="navy-gradient group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-gold/40 p-5 text-white shadow-card transition hover:shadow-lift sm:flex-row sm:items-center sm:gap-6 sm:p-6">
       <div className="flex items-center gap-4">
         <span className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-gold text-gold"><Crown className="size-7" aria-hidden /></span>
         <div>
@@ -58,10 +59,11 @@ export function VipBanner({ m, locale, priceCents, active }: L & { priceCents: n
           <li key={b} className="flex items-center gap-2"><Check className="size-4 text-gold" aria-hidden />{b}</li>
         ))}
       </ul>
-      <span className="gold-gradient self-start rounded-full px-4 py-1.5 text-sm font-extrabold text-navy transition group-hover:scale-105 sm:ml-auto sm:self-end">
-        {active ? m.home.vipCta : m.home.vipSoon}
-      </span>
-    </Link>
+      <div className="flex flex-col items-start gap-2 sm:ml-auto sm:items-end">
+        <VipSubscribe active={active} signedIn={signedIn} terms={terms} label={m.vip.subscribe} />
+        <Link href="/membership" className="text-xs font-semibold text-white/80 underline hover:text-gold">{m.common.viewMore}</Link>
+      </div>
+    </div>
   );
 }
 

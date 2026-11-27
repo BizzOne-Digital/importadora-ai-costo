@@ -61,9 +61,9 @@
     "vipPrice": "Subscribe for only",
     "vipPer": "/month!",
     "vipBenefits": [
-      "Free shipping on eligible orders",
-      "Priority access to offers",
-      "Exclusive promotions"
+      "Unlimited free shipping across Ecuador",
+      "On purchases over $200 (up to 10 lb)",
+      "Priority access and exclusive promotions"
     ],
     "vipCta": "Join now!",
     "vipSoon": "Coming soon",
@@ -323,7 +323,25 @@
     "cancel": "Cancel membership",
     "manualNote": "Manual monthly renewal: we will remind you before it expires.",
     "notify": "Notify me when available",
-    "faq": "Membership questions"
+    "faq": "Membership questions",
+    "subscribe": "Subscribe",
+    "termsTitle": "VIP Membership Terms",
+    "termsIntro": "Before subscribing, please review the conditions:",
+    "accept": "I have read and accept the membership terms",
+    "continue": "Continue with subscription",
+    "loginToJoin": "Sign in to subscribe",
+    "notAvailable": "Subscriptions will open very soon.",
+    "joined": "Request sent. We will contact you to activate your membership.",
+    "terms": [
+      "Monthly membership of $25 USD.",
+      "Unlimited free shipping across Ecuador: applies to each purchase over $200.",
+      "Each order must not exceed 10 pounds (4.5 kg) to qualify for free shipping.",
+      "Orders of $200 or less, or over 10 pounds, pay regular shipping.",
+      "Monthly renewal. Cancel anytime; benefits remain until the end of the paid period."
+    ],
+    "shipNoteMin": "VIP free shipping on purchases over {x}.",
+    "shipNoteWeight": "VIP free shipping only for orders up to {w} lb.",
+    "shipNoteUnknown": "Some products have no registered weight; VIP free shipping does not apply to this order."
   },
   "booking": {
     "title": "Book a consultation",

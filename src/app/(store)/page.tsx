@@ -15,14 +15,16 @@ import { Section, Container } from "@/components/shared/Section";
 import { NewsletterForm, WholesaleForm } from "@/components/forms/LeadForms";
 import { WhatsAppIcon } from "@/components/shared/BrandIcons";
 import { OrganizationJsonLd } from "@/components/shared/JsonLd";
+import { getSessionUser } from "@/lib/auth";
+import { vipTerms } from "@/lib/vip";
 import { WhyUs, NailLines, ForWhom, HowToBuy, VisitStore, FaqTeaser, BestSellersEmpty } from "@/components/home/HomeExtras";
 
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [{ m, locale }, s, tree, brands, slidesDb, trioDb, posts, reviews, plan, flash, best, fresh, faqs] = await Promise.all([
+  const [{ m, locale }, s, tree, brands, slidesDb, trioDb, posts, reviews, plan, flash, best, fresh, faqs, user] = await Promise.all([
     getT(), getSettings(), getCategoryTree(), getBrands(), getHeroSlides(), getBanners("home_trio"), getBlogPosts(3), getLatestReviews(6),
-    getMembershipPlan(), getActiveFlashSale(), getBestSellers(6), getNewProducts(12), getFaqs(),
+    getMembershipPlan(), getActiveFlashSale(), getBestSellers(6), getNewProducts(12), getFaqs(), getSessionUser(),
   ]);
 
   const wa = s.contact.whatsapp ? whatsappLink(s.contact.whatsapp, tr(s.contact.whatsappMessage, locale)) : "/contact";
@@ -81,7 +83,7 @@ export default async function HomePage() {
       <BenefitsStrip m={m} locale={locale} card={s.payments.cardEnabled} qr={s.payments.qrEnabled} />
 
       <Container className={`mt-6 grid gap-4 ${flashEnd ? "lg:grid-cols-[2fr_1fr]" : ""}`}>
-        <VipBanner m={m} locale={locale} priceCents={plan?.priceCents ?? 1000} active={!!plan?.active} />
+        <VipBanner m={m} locale={locale} priceCents={plan?.priceCents ?? 2500} active={!!plan?.active} signedIn={!!user} terms={vipTerms(plan, locale)} />
         {flashEnd && <FlashBanner m={m} locale={locale} endsAt={flashEnd} />}
       </Container>
 

@@ -40,6 +40,7 @@ const VariantSchema = new Schema({
   size: { type: String, default: "" },
   priceCents: { type: Number, min: 0, default: null },
   stock: { type: Number, min: 0, default: 0 },
+  weightLb: { type: Number, min: 0, default: null }, // overrides product weight when set
   image: { type: String, default: "" },
 });
 
@@ -66,6 +67,7 @@ const ProductSchema = new Schema(
     compareAtCents: { type: Number, min: 0, default: null },
     wholesaleTiers: [WholesaleTierSchema],
     stock: { type: Number, min: 0, default: 0 },
+    weightLb: { type: Number, min: 0, default: 0 }, // shipping weight in pounds (0 = unknown)
     lowStockThreshold: { type: Number, default: 5 },
     variants: [VariantSchema],
     inquiryOnly: { type: Boolean, default: false },

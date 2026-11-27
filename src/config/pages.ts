@@ -56,8 +56,48 @@ export const PAGE_DEFAULTS: Record<string, { title: L; body: L }> = {
   "membership-policy": {
     title: { es: "Política de Membresía VIP", en: "VIP Membership Policy" },
     body: {
-      es: "**Precio, alcance y términos pendientes de aprobación por el propietario.**\n\n## Precio propuesto\n\n$10 USD mensuales.\n\n## Renovación\n\nMientras no exista un proveedor de pagos recurrentes, la renovación es manual y mensual. Te avisaremos antes del vencimiento.\n\n## Cancelación\n\nPuedes cancelar en cualquier momento desde tu cuenta. Los beneficios se mantienen hasta la fecha de vencimiento del periodo pagado.\n\n## Beneficios\n\nEnvío gratis en pedidos elegibles, acceso prioritario a ofertas y promociones exclusivas.",
-      en: "**Price, scope and terms pending owner approval.**\n\n## Proposed price\n\n$10 USD per month.\n\n## Renewal\n\nUntil a recurring payment provider is configured, renewal is manual and monthly. We will remind you before expiry.\n\n## Cancellation\n\nYou can cancel anytime from your account. Benefits remain until the end of the paid period.\n\n## Benefits\n\nFree shipping on eligible orders, priority access to offers and exclusive promotions.",
+      es: `## Precio
+
+$25 USD mensuales.
+
+## Envíos gratis ilimitados
+
+- Envío gratis a todo el Ecuador en cada compra mayor a $200.
+- Cada pedido no debe exceder 10 libras (4,5 kg).
+- Los pedidos de $200 o menos, o que superen las 10 libras, pagan el envío normal.
+
+## Otros beneficios
+
+Acceso prioritario a ofertas y promociones exclusivas.
+
+## Renovación
+
+Mientras no exista un proveedor de pagos recurrentes, la renovación es manual y mensual. Te avisaremos antes del vencimiento.
+
+## Cancelación
+
+Puedes cancelar en cualquier momento desde tu cuenta. Los beneficios se mantienen hasta la fecha de vencimiento del periodo pagado.`,
+      en: `## Price
+
+$25 USD per month.
+
+## Unlimited free shipping
+
+- Free shipping across Ecuador on each purchase over $200.
+- Each order must not exceed 10 pounds (4.5 kg).
+- Orders of $200 or less, or over 10 pounds, pay regular shipping.
+
+## Other benefits
+
+Priority access to offers and exclusive promotions.
+
+## Renewal
+
+Until a recurring payment provider is configured, renewal is manual and monthly. We will remind you before expiry.
+
+## Cancellation
+
+You can cancel anytime from your account. Benefits remain until the end of the paid period.`,
     },
   },
 };

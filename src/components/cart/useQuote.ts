@@ -11,6 +11,7 @@ export type QuoteData = {
   lines: QLine[]; subtotalCents: number; discounts: { code: string; label: string; amountCents: number }[]; discountCents: number;
   shippingCents: number | null; freeShipping: boolean; freeShippingRemainingCents: number | null; taxCents: number; totalCents: number;
   couponError?: string; isVip: boolean;
+  vipShipping?: { eligible: boolean; reason?: "min_order" | "weight" | "weight_unknown"; minOrderCents: number; maxWeightLb: number; weightLb: number | null };
 };
 type Result = { quote: QuoteData; saved: QLine[] };
 

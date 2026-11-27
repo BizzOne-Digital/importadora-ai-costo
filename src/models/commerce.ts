@@ -188,6 +188,9 @@ const MembershipPlanSchema = new Schema(
     freeShipping: { type: Boolean, default: true },
     freeShippingScope: LocalizedString,
     discountPercent: { type: Number, default: 0 },
+    // VIP free shipping applies only when the order is over minOrderCents and weighs at most maxWeightLb
+    minOrderCents: { type: Number, default: 20000 },
+    maxWeightLb: { type: Number, default: 10 },
     terms: LocalizedString,
     // Must stay false until the owner approves price and terms.
     active: { type: Boolean, default: false },

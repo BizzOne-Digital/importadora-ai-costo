@@ -4,7 +4,21 @@ import { useT, interpolate } from "@/components/providers/I18nProvider";
 import { formatMoney } from "@/lib/format";
 import type { QuoteData } from "./useQuote";
 
+function VipNote({ q }: { q: QuoteData }) {
+  const { m, locale } = useT();
+  const v = q.vipShipping;
+  if (!q.isVip || !v || v.eligible || !v.reason) return null;
+  const text = v.reason === "min_order" ? interpolate(m.vip.shipNoteMin, { x: formatMoney(v.minOrderCents, locale) })
+    : v.reason === "weight" ? interpolate(m.vip.shipNoteWeight, { w: v.maxWeightLb })
+    : m.vip.shipNoteUnknown;
+  return <p className="rounded-lg bg-navy/5 px-3 py-2 text-xs font-semibold text-navy">VIP · {text}</p>;
+}
+
 export function FreeShippingBar({ q }: { q: QuoteData }) {
+  return <><VipNote q={q} /><FreeShippingBarInner q={q} /></>;
+}
+
+function FreeShippingBarInner({ q }: { q: QuoteData }) {
   const { m, locale } = useT();
   if (q.freeShipping) return <p className="flex items-center gap-2 rounded-lg bg-wa/10 px-3 py-2 text-sm font-bold text-wa"><Truck className="size-5" aria-hidden />{m.cart.freeShippingReached}</p>;
   if (q.freeShippingRemainingCents == null) return null;

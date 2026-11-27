@@ -1,6 +1,6 @@
 import "server-only";
 import { Product } from "@/models/catalog";
-import { Coupon, CouponRedemption, FlashSale, Membership, Order, ShippingRule } from "@/models/commerce";
+import { Coupon, CouponRedemption, FlashSale, Membership, MembershipPlan, Order, ShippingRule } from "@/models/commerce";
 import { Subscriber } from "@/models/content";
 import { getSettings } from "./site";
 import { tr, type Locale } from "@/lib/format";
@@ -12,7 +12,7 @@ import { tr, type Locale } from "@/lib/format";
 export type Line = { productId: string; variantSku: string; qty: number };
 export type QuotedLine = Line & {
   sku: string; name: string; slug: string; image: string; unitCents: number | null; lineCents: number;
-  available: boolean; stock: number; reason?: "unavailable" | "no_price" | "out_of_stock" | "qty_reduced"; flash?: boolean;
+  available: boolean; stock: number; weightLb?: number | null; reason?: "unavailable" | "no_price" | "out_of_stock" | "qty_reduced"; flash?: boolean;
 };
 export type Quote = {
   lines: QuotedLine[];
@@ -26,6 +26,8 @@ export type Quote = {
   totalCents: number;
   couponError?: string;
   isVip: boolean;
+  /** VIP free-shipping eligibility (only meaningful for VIP members). */
+  vipShipping: { eligible: boolean; reason?: "min_order" | "weight" | "weight_unknown"; minOrderCents: number; maxWeightLb: number; weightLb: number | null };
 };
 
 export async function quote(opts: {
@@ -43,7 +45,7 @@ export async function quote(opts: {
   const ids = [...new Set(opts.lines.map((l) => l.productId))];
   const now = new Date();
   const [products, flash] = await Promise.all([
-    Product.find({ _id: { $in: ids }, status: "published" }).select("slug sku name images priceCents stock inquiryOnly variants wholesaleTiers category").lean(),
+    Product.find({ _id: { $in: ids }, status: "published" }).select("slug sku name images priceCents stock inquiryOnly variants wholesaleTiers category weightLb").lean(),
     FlashSale.findOne({ active: true, startsAt: { $lte: now }, endsAt: { $gt: now } }).select("items").lean(),
   ]);
   const byId = new Map(products.map((p) => [String(p._id), p]));
@@ -69,7 +71,8 @@ export async function quote(opts: {
     if (fp != null && fp < unit) { unit = fp; isFlash = true; }
     for (const t of [...(p.wholesaleTiers ?? [])].sort((a, b) => a.minQty - b.minQty)) if (l.qty >= t.minQty && t.priceCents < unit) unit = t.priceCents;
     const qty = Math.min(l.qty, stock);
-    return { ...info, qty, unitCents: unit, lineCents: unit * qty, available: true, flash: isFlash, ...(qty < l.qty ? { reason: "qty_reduced" as const } : {}) };
+    const w = (v?.weightLb ?? null) || p.weightLb || 0;
+    return { ...info, qty, unitCents: unit, lineCents: unit * qty, available: true, flash: isFlash, weightLb: w ? w * qty : null, ...(qty < l.qty ? { reason: "qty_reduced" as const } : {}) };
   });
 
   const ok = lines.filter((l) => l.available);
@@ -138,7 +141,16 @@ export async function quote(opts: {
   // ---- shipping ----
   const threshold = settings.shipping.freeThresholdCents;
   const thresholdReached = threshold > 0 && afterDiscount >= threshold;
-  const freeShipping = freeShipCoupon || thresholdReached || (isVip && settings.shipping.vipFreeShipping);
+  // VIP free shipping: each order must be over plan.minOrderCents and weigh at most plan.maxWeightLb.
+  const plan = isVip ? await MembershipPlan.findOne({ slug: "vip" }).select("minOrderCents maxWeightLb freeShipping").lean() : null;
+  const minOrderCents = plan?.minOrderCents ?? 20000;
+  const maxWeightLb = plan?.maxWeightLb ?? 10;
+  const weightKnown = ok.length > 0 && ok.every((l) => l.weightLb != null);
+  const totalWeight = weightKnown ? Math.round(ok.reduce((a, l) => a + (l.weightLb ?? 0), 0) * 100) / 100 : null;
+  const vipReason = subtotal <= minOrderCents ? "min_order" : !weightKnown ? "weight_unknown" : totalWeight! > maxWeightLb ? "weight" : undefined;
+  const vipEligible = isVip && settings.shipping.vipFreeShipping && (plan?.freeShipping ?? true) && !vipReason;
+  const vipShipping = { eligible: vipEligible, reason: vipReason as Quote["vipShipping"]["reason"], minOrderCents, maxWeightLb, weightLb: totalWeight };
+  const freeShipping = freeShipCoupon || thresholdReached || vipEligible;
   let shippingCents: number | null = null;
   if (opts.shippingRuleId) {
     const rule = await ShippingRule.findOne({ _id: opts.shippingRuleId, active: true }).lean();
@@ -150,6 +162,6 @@ export async function quote(opts: {
   return {
     lines, subtotalCents: subtotal, discounts, discountCents, shippingCents, freeShipping,
     freeShippingRemainingCents: threshold > 0 && !freeShipping ? Math.max(0, threshold - afterDiscount) : null,
-    taxCents, totalCents: afterDiscount + (shippingCents ?? 0) + taxCents, couponError, isVip,
+    taxCents, totalCents: afterDiscount + (shippingCents ?? 0) + taxCents, couponError, isVip, vipShipping,
   };
 }

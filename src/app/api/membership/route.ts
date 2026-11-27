@@ -12,12 +12,13 @@ export const runtime = "nodejs";
  * cancel: stops renewal; benefits remain until expiresAt.
  */
 export const POST = route({ auth: "user" }, async (req, _c, user) => {
-  const { action } = await parseJson(req, z.object({ action: z.enum(["join", "cancel"]) }));
+  const { action, acceptTerms } = await parseJson(req, z.object({ action: z.enum(["join", "cancel"]), acceptTerms: z.boolean().optional() }));
   const locale = await getLocale();
   const plan = await MembershipPlan.findOne({ slug: "vip" }).lean();
 
   if (action === "join") {
     if (!plan?.active) throw new HttpError(409, "VIP membership is not available yet");
+    if (acceptTerms !== true) throw new HttpError(400, locale === "es" ? "Debes aceptar los términos de la membresía" : "You must accept the membership terms");
     const current = await Membership.findOne({ user: user!.id, status: { $in: ["pending", "active"] } }).lean();
     if (current) throw new HttpError(409, locale === "es" ? "Ya tienes una membresía activa o pendiente" : "You already have an active or pending membership");
     const mem = await Membership.create({ user: user!.id, plan: plan._id, status: "pending", billing: "manual" });

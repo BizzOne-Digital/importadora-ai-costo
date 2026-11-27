@@ -5,6 +5,8 @@ import { formatMoney, tr } from "@/lib/format";
 import { getMyMembership } from "@/services/account";
 import { getMembershipPlan } from "@/services/site";
 import { MembershipActions } from "@/components/forms/MembershipActions";
+import { VipSubscribe } from "@/components/forms/VipSubscribe";
+import { vipTerms } from "@/lib/vip";
 
 export default async function MyMembershipPage() {
   const user = (await getSessionUser())!;
@@ -26,7 +28,7 @@ export default async function MyMembershipPage() {
         )}
         <p className="mt-4 text-sm text-muted">{m.vip.manualNote}</p>
         <div className="mt-4 flex gap-3">
-          {(!mem || ["cancelled", "expired"].includes(mem.status)) && plan?.active && <MembershipActions mode="join" />}
+          {(!mem || ["cancelled", "expired"].includes(mem.status)) && plan?.active && <VipSubscribe active signedIn terms={vipTerms(plan, locale)} />}
           {mem && ["pending", "active"].includes(mem.status) && !mem.cancelledAt && <MembershipActions mode="cancel" />}
           <Link href="/membership" className="inline-flex h-11 items-center rounded-lg border border-line px-5 font-bold">{m.common.viewMore}</Link>
         </div>

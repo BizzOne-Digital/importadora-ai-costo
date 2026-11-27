@@ -86,9 +86,9 @@ async function main() {
 
   await MembershipPlan.updateOne({ slug: "vip" }, {
     $setOnInsert: {
-      slug: "vip", name: { es: "Membresía VIP al Costo", en: "VIP Membership at Cost" }, priceCents: 1000, interval: "month", active: false,
-      benefits: [{ es: "Envíos gratis en pedidos elegibles", en: "Free shipping on eligible orders" }, { es: "Acceso prioritario a ofertas", en: "Priority access to offers" }, { es: "Promociones exclusivas", en: "Exclusive promotions" }],
-      freeShipping: true, freeShippingScope: { es: "Alcance pendiente de confirmación por la propietaria.", en: "Scope pending owner confirmation." },
+      slug: "vip", name: { es: "Membresía VIP al Costo", en: "VIP Membership at Cost" }, priceCents: 2500, interval: "month", active: false, minOrderCents: 20000, maxWeightLb: 10,
+      benefits: [{ es: "Envíos gratis ilimitados a todo el Ecuador en compras mayores a $200 (hasta 10 lb)", en: "Unlimited free shipping across Ecuador on purchases over $200 (up to 10 lb)" }, { es: "Acceso prioritario a ofertas", en: "Priority access to offers" }, { es: "Promociones exclusivas", en: "Exclusive promotions" }],
+      freeShipping: true, freeShippingScope: { es: "Cada compra debe ser mayor a $200 y no exceder 10 libras.", en: "Each purchase must be over $200 and not exceed 10 pounds." },
     },
   }, { upsert: true });
 

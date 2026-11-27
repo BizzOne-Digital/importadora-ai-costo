@@ -7,7 +7,8 @@ import { formatMoney, tr } from "@/lib/format";
 import { IMG } from "@/config/images";
 import { getMembershipPlan, getFaqs } from "@/services/site";
 import { getSessionUser } from "@/lib/auth";
-import { MembershipActions } from "@/components/forms/MembershipActions";
+import { VipSubscribe } from "@/components/forms/VipSubscribe";
+import { vipTerms } from "@/lib/vip";
 import { FaqList } from "@/components/shared/FaqList";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,13 +35,7 @@ export default async function MembershipPage() {
           <p className="mx-auto mt-3 max-w-xl text-white/85">{m.vip.subtitle}</p>
           {plan && <p className="mt-6 font-display text-5xl font-extrabold">{formatMoney(plan.priceCents, locale)}<span className="text-xl font-semibold text-white/70">{m.home.vipPer.replace("!", "")}</span></p>}
           <div className="mt-6">
-            {!plan?.active ? (
-              <p className="inline-block rounded-full bg-white/10 px-5 py-2 font-semibold text-gold">{m.vip.pending}</p>
-            ) : user ? (
-              <MembershipActions mode="join" />
-            ) : (
-              <Link href="/login?next=/membership" className="gold-gradient inline-flex rounded-lg px-6 py-3 font-bold text-navy">{m.vip.join}</Link>
-            )}
+            <VipSubscribe active={!!plan?.active} signedIn={!!user} terms={vipTerms(plan, locale)} className="px-8 py-3 text-base" />
           </div>
         </div>
       </section>

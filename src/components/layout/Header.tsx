@@ -36,7 +36,7 @@ export async function Header() {
           <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-3 py-2.5 sm:px-5 lg:gap-6">
             <MobileDrawer cats={cats} more={more} signedIn={!!user} />
             <Link href="/" aria-label="Importadora Al Costo — Inicio" className="shrink-0">
-              <Logo src={settings.logo} className="aspect-[3/2] w-[78px] overflow-hidden rounded-md ring-1 ring-white/20 sm:w-[96px]" priority sizes="96px" />
+              <Logo src={settings.logo} className="h-9 sm:h-12" priority />
             </Link>
             <CategoriesMenu cats={cats} />
             <div className="hidden min-w-0 flex-1 md:block">

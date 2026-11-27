@@ -127,7 +127,7 @@ export const getLatestReviews = unstable_cache(
 
 export const getMembershipPlan = unstable_cache(
   () => safe(() => MembershipPlan.findOne({ slug: "vip" }).lean(), null),
-  ["vip-plan-v1"],
+  ["vip-plan-v2"],
   { tags: [TAGS.membership], revalidate: DAY },
 );
 

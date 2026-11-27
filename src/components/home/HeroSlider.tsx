@@ -131,7 +131,7 @@ function BrandSlide({ s, logo, priority }: { s: Slide; logo?: string; priority: 
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(255_248_236/0.85)_0%,rgb(255_248_236/0.55)_35%,transparent_65%)] md:bg-[radial-gradient(ellipse_at_center,rgb(255_248_236/0.6)_0%,transparent_45%)]" />
       <div className="relative z-10 mx-auto flex h-full max-w-3xl flex-col items-center justify-center px-3 pb-10 pt-4 text-center">
         <h1 className="sr-only">Importadora Al Costo — {m.home.slogan}</h1>
-        <Logo src="/images/brand/logo-temp.svg" priority className="h-36 w-[300px] drop-shadow-[0_6px_14px_rgb(5_28_67/0.25)] sm:h-44 sm:w-[420px] xl:h-48 xl:w-[460px]" sizes="(max-width: 640px) 300px, 460px" />
+        <Logo src={logo} priority flagRing="ring-black/10" className="h-16 drop-shadow-[0_6px_14px_rgb(5_28_67/0.25)] sm:h-28 xl:h-32" />
         <p className="mt-1 font-display text-2xl font-extrabold italic text-navy sm:text-[28px]">{m.home.slogan}</p>
         <p className="mt-2 max-w-2xl text-sm text-ink/75 sm:text-[15px]">{m.home.headline}</p>
         <ul className="mt-4 flex items-start justify-center gap-4 sm:gap-8">
